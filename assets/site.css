@@ -321,7 +321,9 @@ a { color: inherit; }
   z-index: 20;
   top: calc(100% - 0.15rem);
   left: 0;
+  width: max-content;
   min-width: 12.5rem;
+  max-width: min(24rem, calc(100vw - 1.5rem));
   flex-direction: column;
   gap: 0.1rem;
   padding: 0.5rem 0.35rem 0.35rem;
@@ -330,6 +332,11 @@ a { color: inherit; }
   border-radius: 14px;
   box-shadow: 0 14px 32px rgba(2, 8, 30, 0.35);
   backdrop-filter: blur(18px);
+}
+
+.nav-menu:nth-child(n + 5) > .nav-menu-panel {
+  left: auto;
+  right: 0;
 }
 
 .nav-menu[open] > .nav-menu-panel,
@@ -341,8 +348,7 @@ a { color: inherit; }
 .nav-menu-panel a,
 .nav-menu-panel .nav-later {
   display: block;
-  max-width: 18rem;
-  white-space: normal;
+  white-space: nowrap;
 }
 
 .page { padding: 0.35rem 0 4.5rem; }
