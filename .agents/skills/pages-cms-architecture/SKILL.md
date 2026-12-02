@@ -46,5 +46,5 @@ This site is a static Vite + React + TypeScript + Tailwind CSS application where
 - **No Large Binary Uploads:** Never create `type: file` upload fields for videos (`.mp4`) or podcast audio (`.mp3`). Always use external URL `type: string` fields (YouTube, Vimeo, Spotify) and render them as embeds to prevent GitHub repository bloat.
 
 ## 5. Visual Consistency
-
+- The central color to the site is Penn blue, #011F5B (RGB 1, 31, 91). Build around this color unless explicity asked to.
 - Preserve the site's dark-mode Tailwind aesthetic (`#0f1219` page background, `#0b2559` hero accents, `#151b2b` card surfaces, clean responsive grids) unless explicitly asked to redesign a section.
