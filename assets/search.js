@@ -25,6 +25,7 @@ if (form && toggle && pop && input && panel) {
     { title: "PAPI", kind: "Page", href: "/papi/", text: "penn ai pedagogy initiative projects" },
     { title: "Other projects", kind: "Page", href: "/other-projects/", text: "projects" },
     { title: "Teacher-Inventor Fellowship", kind: "Page", href: "/teacher-inventor-fellowship/", text: "fellowship partner learn" },
+    { title: "Mission and pillars", kind: "Page", href: "/mission/", text: "mission pillars about people first trust safety ethics literacy pedagogy innovation infrastructure" },
     { title: "People", kind: "Page", href: "/team/", text: "people team about" }
   ];
 

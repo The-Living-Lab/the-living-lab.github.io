@@ -493,7 +493,6 @@ a.event-card:hover { border-color: var(--hover); }
 .pillar {
   display: flex;
   flex-direction: column;
-  min-height: 11.5rem;
 }
 
 .pillar h3,

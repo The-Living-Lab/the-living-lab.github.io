@@ -53,6 +53,8 @@ copyDir(path.join(root, "other-projects"), path.join(dist, "other-projects"), (r
 copyDir(path.join(root, "events"), path.join(dist, "events"));
 fs.mkdirSync(path.join(dist, "past-events"), { recursive: true });
 fs.copyFileSync(path.join(root, "past-events", "index.html"), path.join(dist, "past-events", "index.html"));
+fs.mkdirSync(path.join(dist, "mission"), { recursive: true });
+fs.copyFileSync(path.join(root, "mission", "index.html"), path.join(dist, "mission", "index.html"));
 fs.mkdirSync(path.join(dist, "teacher-inventor-fellowship"), { recursive: true });
 fs.copyFileSync(path.join(root, "teacher-inventor-fellowship", "index.html"), path.join(dist, "teacher-inventor-fellowship", "index.html"));
 fs.mkdirSync(path.join(dist, "news"), { recursive: true });
@@ -264,4 +266,4 @@ for (const article of news) {
   fs.writeFileSync(path.join(articleDir, "index.html"), articleTemplate.replaceAll("__ARTICLE_SLUG__", article.slug));
 }
 console.log(`Wrote ${news.length} news article(s) to news.json`);
-console.log("Copied index.html, assets/, media/, team/, events/, news/, papi/, other-projects/, and teacher-inventor-fellowship/ to dist/");
+console.log("Copied index.html, assets/, media/, team/, events/, news/, papi/, other-projects/, mission/, and teacher-inventor-fellowship/ to dist/");
