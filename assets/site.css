@@ -472,13 +472,16 @@ a.event-card:hover { border-color: var(--hover); }
 .pillars { grid-template-columns: repeat(4, 1fr); }
 
 .cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.people { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.people {
+  grid-template-columns: repeat(auto-fill, 10.75rem);
+  justify-content: start;
+  gap: 1.35rem 0.7rem;
+}
 
 .events { grid-template-columns: 1fr; }
 
 .pillar,
-.card,
-.person {
+.card {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: linear-gradient(165deg, var(--glass-top), var(--glass-bottom) 64%);
@@ -707,7 +710,9 @@ a.event-card:hover { border-color: var(--hover); }
 
 .article-body ins { text-underline-offset: 0.15em; }
 
-.team-group + .team-group { margin-top: 1.75rem; }
+.team-group { margin-top: 1.15rem; }
+
+.team-group + .team-group { margin-top: 2rem; }
 
 .role-title {
   margin: 0 0 0.8rem;
@@ -726,15 +731,24 @@ a.person {
   text-decoration: none;
 }
 
-a.card:hover,
-a.person:hover { border-color: var(--hover); }
+a.card:hover { border-color: var(--hover); }
+
+a.person:hover h3,
+a.person:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
 
 .person {
-  display: grid;
-  grid-template-columns: 4.4rem 1fr;
-  gap: 0.9rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 0.95rem 1rem;
+  gap: 0.55rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
 }
 
 .portrait,
@@ -757,7 +771,18 @@ a.person:hover { border-color: var(--hover); }
   font-weight: 700;
 }
 
-.person h3,
+.person .portrait,
+.person .initials {
+  width: 10.75rem;
+  height: 10.75rem;
+  border-radius: 50%;
+}
+
+.person h3 {
+  display: block;
+  margin: 0;
+}
+
 .card h2 {
   display: flex;
   align-items: center;

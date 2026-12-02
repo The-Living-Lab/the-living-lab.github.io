@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
   <script src="/assets/search.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -103,15 +103,12 @@
 
   <main class="page">
     <h1 class="page-title">People</h1>
-    <p class="page-lead">People in the lab.</p>
-    <p class="count" id="team-count" aria-live="polite"></p>
     <div id="people"></div>
     <p class="empty" id="team-empty" hidden>No team members yet. Add them in Pages CMS.</p>
   </main>
 
   <script>
     const list = document.querySelector("#people");
-    const count = document.querySelector("#team-count");
     const empty = document.querySelector("#team-empty");
 
     function isPublished(entry) {
@@ -144,15 +141,6 @@
 
     function initials(name) {
       return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
-    }
-
-    function externalIcon() {
-      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.setAttribute("class", "new-tab");
-      icon.setAttribute("viewBox", "0 0 24 24");
-      icon.setAttribute("aria-hidden", "true");
-      icon.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 14 21 3"/>';
-      return icon;
     }
 
     const roleOrder = ["Leadership Team", "Participating Faculty", "Current Lab Members", "Lab Alumni"];
@@ -188,10 +176,9 @@
       const name = document.createElement("h3");
       name.textContent = person.name;
       if (link && link.external) {
-        name.append(externalIcon());
         const hint = document.createElement("span");
         hint.className = "visually-hidden";
-        hint.textContent = "Opens in a new tab";
+        hint.textContent = ", opens in a new tab";
         name.append(hint);
       }
       body.append(name);
@@ -209,7 +196,6 @@
     function render(members) {
       list.replaceChildren();
       const people = members.filter((person) => person && person.name && isPublished(person));
-      count.textContent = people.length === 1 ? "1 person" : `${people.length} people`;
       empty.hidden = people.length > 0;
 
       const groups = new Map();
