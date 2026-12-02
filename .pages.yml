@@ -317,16 +317,16 @@ content:
         label: Date
         type: date
         required: true
+      - name: time
+        label: Time
+        type: string
+        description: Clock time, such as 11:00 AM - 12:00 PM EST. Filled in automatically for Penn GSE events.
       - name: location
         label: Location
         type: string
       - name: summary
         label: Summary
         type: text
-      - name: time
-        label: Time
-        type: string
-        description: Clock time, such as 11:00 AM - 12:00 PM EST. Filled in automatically for Penn GSE events.
       - name: link
         label: Link
         type: string

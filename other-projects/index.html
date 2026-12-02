@@ -9,50 +9,93 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
+  <script src="/assets/search.js" defer></script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="/">
-        <img class="brand-logo" src="/media/general/Logo_GSE_LivingLab_White_RGB.png" alt="Penn GSE Living Laboratory for Human Agency and Artificial Intelligence">
-      </a>
+          <img class="brand-logo" src="/media/general/Logo_GSE_LivingLab_White_RGB.png" alt="Penn GSE Living Laboratory for Human Agency and Artificial Intelligence">
+        </a>
       <nav class="site-nav" aria-label="Site">
-        <a href="/">Home</a>
-        <details class="nav-menu is-current">
-          <summary>Projects</summary>
-          <div class="nav-menu-panel">
-            <a href="/papi/">Penn AI Pedagogy Initiative (PAPI)</a>
-            <a href="/other-projects/" aria-current="page">Other Projects</a>
-            <span class="nav-later">Academics<span class="visually-hidden">, coming later</span></span>
-          </div>
-        </details>
-        <details class="nav-menu">
-          <summary>About Us</summary>
-          <div class="nav-menu-panel">
-            <span class="nav-later">Our Mission<span class="visually-hidden">, coming later</span></span>
-            <a href="/team/">People</a>
-            <span class="nav-later">Work With Us<span class="visually-hidden">, coming later</span></span>
-          </div>
-        </details>
         <details class="nav-menu">
           <summary>News &amp; Events</summary>
           <div class="nav-menu-panel">
+            <a href="/events/#upcoming">Upcoming events</a>
+            <a href="/events/#past">Past events, recaps</a>
             <a href="/news/">News</a>
-            <a href="/events/">Events</a>
+          </div>
+        </details>
+        <details class="nav-menu is-later">
+          <summary>Community</summary>
+          <div class="nav-menu-panel">
+            <span class="nav-later">Thinkery<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Reading group<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Wonder Lab<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Student clubs<span class="visually-hidden">, coming later</span></span>
+          </div>
+        </details>
+        <details class="nav-menu is-later">
+          <summary>Media</summary>
+          <div class="nav-menu-panel">
+            <span class="nav-later">Podcasts<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Writing<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Newsletter archive<span class="visually-hidden">, coming later</span></span>
+          </div>
+        </details>
+        <details class="nav-menu is-later">
+          <summary>Research</summary>
+          <div class="nav-menu-panel">
             <span class="nav-later">Publications<span class="visually-hidden">, coming later</span></span>
-            <span class="nav-later">Podcast<span class="visually-hidden">, coming later</span></span>
-            <span class="nav-later">AI Thinkery<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Artifacts, datasets<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Research areas<span class="visually-hidden">, coming later</span></span>
+          </div>
+        </details>
+        <details class="nav-menu is-current">
+          <summary>Projects</summary>
+          <div class="nav-menu-panel">
+            <a href="/papi/">PAPI</a>
+            <a href="/other-projects/" aria-current="page">Other projects</a>
+            <span class="nav-later">Try-it demos<span class="visually-hidden">, coming later</span></span>
           </div>
         </details>
         <details class="nav-menu">
           <summary>Partner &amp; Learn</summary>
           <div class="nav-menu-panel">
-            <span class="nav-later">Capstone Sponsorship<span class="visually-hidden">, coming later</span></span>
             <a href="/teacher-inventor-fellowship/">Teacher-Inventor Fellowship</a>
+            <span class="nav-later">Project Partnership<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">AI Pedagogy Project<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Pioneering AI in School Systems<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">M.S.Ed in Artificial Intelligence and Learning Analytics<span class="visually-hidden">, coming later</span></span>
           </div>
         </details>
+        <details class="nav-menu">
+          <summary>About</summary>
+          <div class="nav-menu-panel">
+            <span class="nav-later">Mission and pillars<span class="visually-hidden">, coming later</span></span>
+            <a href="/team/">People</a>
+            <span class="nav-later">Affiliates, partners<span class="visually-hidden">, coming later</span></span>
+            <span class="nav-later">Contact<span class="visually-hidden">, coming later</span></span>
+          </div>
+        </details>
+        <a class="header-subscribe" href="https://preview.mailerlite.io/forms/2679311/200234955432789795/share" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        <span class="nav-later">Support Our Work<span class="visually-hidden">, coming later</span></span>
       </nav>
+      <form class="site-search" role="search">
+        <button class="search-toggle" type="button" aria-expanded="false" aria-controls="site-search">
+          <span class="visually-hidden">Search</span>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M15.2 15.2 20.5 20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <div class="search-pop" hidden>
+          <label class="visually-hidden" for="site-search">Search</label>
+          <input id="site-search" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+          <div class="search-panel" id="search-results" role="listbox" hidden></div>
+        </div>
+      </form>
     </div>
   </header>
 
