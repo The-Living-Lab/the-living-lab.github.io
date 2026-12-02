@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
   <script src="/assets/search.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/site.css?v=12">
+  <link rel="stylesheet" href="/assets/site.css?v=20">
 </head>
 <body>
   <header class="site-header">
@@ -103,20 +103,41 @@
 
   <main class="page">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Living Laboratory for Human Agency and AI</h1>
+      <h1 id="hero-title">Living Laboratory for Human Agency and Artificial Intelligence</h1>
       <p>A research lab at the Penn Graduate School of Education studying how people can keep agency as AI becomes part of learning, teaching and research.</p>
-      <a class="button" href="/events/">See events</a>
     </section>
 
-    <a class="event-card" id="next-event" href="/events/" hidden></a>
-    <p class="empty" id="events-empty" hidden>No upcoming events.</p>
+    <section class="home-strip" id="events-strip" hidden>
+      <div class="home-strip-bar">
+        <h2>Upcoming events</h2>
+        <a class="home-strip-all" href="/events/">View all</a>
+      </div>
+      <div class="home-strip-stage">
+        <button class="home-strip-arrow is-prev" type="button" aria-label="Previous upcoming events"></button>
+        <div class="home-strip-window">
+          <div class="home-strip-track"></div>
+        </div>
+        <button class="home-strip-arrow is-next" type="button" aria-label="Next upcoming events"></button>
+      </div>
+    </section>
+
+    <section class="home-strip" id="papi-strip" hidden>
+      <div class="home-strip-bar">
+        <h2>Penn AI Pedagogy Initiative (PAPI) projects</h2>
+        <a class="home-strip-all" href="/papi/">View all</a>
+      </div>
+      <div class="home-strip-stage">
+        <button class="home-strip-arrow is-prev" type="button" aria-label="Previous PAPI projects"></button>
+        <div class="home-strip-window">
+          <div class="home-strip-track"></div>
+        </div>
+        <button class="home-strip-arrow is-next" type="button" aria-label="Next PAPI projects"></button>
+      </div>
+    </section>
 
   </main>
 
   <script>
-    const nextEvent = document.querySelector("#next-event");
-    const empty = document.querySelector("#events-empty");
-
     function isPublished(entry) {
       return String(entry && entry.status || "").trim().toLowerCase() !== "hidden";
     }
@@ -133,59 +154,276 @@
     }
 
     function todayKey() {
-      const now = new Date();
-      const month = String(now.getMonth() + 1).padStart(2, "0");
-      const day = String(now.getDate()).padStart(2, "0");
-      return `${now.getFullYear()}-${month}-${day}`;
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const find = (type) => parts.find((part) => part.type === type).value;
+      return `${find("year")}-${find("month")}-${find("day")}`;
     }
 
-    function showNext(events) {
-      const today = todayKey();
-      const upcoming = events
-        .filter(isPublished)
-        .map((event) => ({ ...event, key: dateKey(event.date) }))
-        .filter((event) => event.title && event.key >= today)
-        .sort((a, b) => a.key.localeCompare(b.key));
-      const event = upcoming[0];
-      if (!event) {
-        empty.hidden = false;
-        return;
+    function clockMinutes(time) {
+      const match = String(time || "").match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (!match) return 24 * 60;
+      let hour = Number(match[1]) % 12;
+      if (/pm/i.test(match[3])) hour += 12;
+      return hour * 60 + Number(match[2]);
+    }
+
+    function assetUrl(value) {
+      if (!value) return "";
+      const splitAt = value.search(/[?#]/);
+      const filePath = splitAt === -1 ? value : value.slice(0, splitAt);
+      const suffix = splitAt === -1 ? "" : value.slice(splitAt);
+      return filePath.split("/").map((part, index) => (index === 0 ? part : encodeURIComponent(part))).join("/") + suffix;
+    }
+
+    function canOpen(href) {
+      if (/^https?:\/\//i.test(href)) return true;
+      const pathOnly = href.split(/[?#]/)[0];
+      return /^\/(projects\/html|media\/projects-html|media\/projects_html)\//.test(pathOnly) && !pathOnly.includes("..") && /\.html?$/i.test(pathOnly);
+    }
+
+    function loadJson(url) {
+      return fetch(url, { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : []))
+        .then((data) => (Array.isArray(data) ? data : []))
+        .catch(() => []);
+    }
+
+    function arrowIcon(direction) {
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", direction < 0 ? "M14.5 6.5 9 12l5.5 5.5" : "M9.5 6.5 15 12l-5.5 5.5");
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "currentColor");
+      path.setAttribute("stroke-width", "2.2");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      icon.append(path);
+      return icon;
+    }
+
+    function startStrip(section, cards) {
+      if (!cards.length) return;
+      const track = section.querySelector(".home-strip-track");
+      const windowEl = section.querySelector(".home-strip-window");
+      const prev = section.querySelector(".is-prev");
+      const next = section.querySelector(".is-next");
+      prev.append(arrowIcon(-1));
+      next.append(arrowIcon(1));
+
+      const group = document.createElement("div");
+      group.className = "home-strip-group";
+      for (const card of cards) group.append(card);
+      const copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("a, button").forEach((node) => node.setAttribute("tabindex", "-1"));
+      track.append(group, copy);
+      section.hidden = false;
+
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let offset = 0;
+      let glide = null;
+      let paused = motionQuery.matches;
+      const speed = 0.42;
+
+      function loopWidth() {
+        const styles = getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+        return group.getBoundingClientRect().width + gap;
       }
 
-      const kicker = document.createElement("p");
-      kicker.className = "kicker";
-      kicker.textContent = `Next event, ${formatDate(event.key)}`;
-      if (event.sample) {
-        const sample = document.createElement("span");
-        sample.className = "sample";
-        sample.textContent = "Sample";
-        kicker.append(sample);
+      function cardStep() {
+        const card = group.firstElementChild;
+        const styles = getComputedStyle(group);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+        return (card ? card.getBoundingClientRect().width : 240) + gap;
       }
 
-      const title = document.createElement("h2");
+      function place(value) {
+        track.style.transform = `translate3d(${-value}px, 0, 0)`;
+      }
+
+      function wrapOffset(loop) {
+        if (loop > 0) offset = ((offset % loop) + loop) % loop;
+      }
+
+      function step(direction) {
+        const loop = loopWidth();
+        const distance = cardStep();
+        if (loop > 0 && offset >= loop) offset -= loop;
+        if (direction < 0 && offset < distance) offset += loop;
+        const destination = offset + direction * distance;
+        if (motionQuery.matches) {
+          offset = destination;
+          glide = null;
+          wrapOffset(loop);
+          place(offset);
+          return;
+        }
+        glide = { from: offset, to: destination, start: performance.now(), duration: 520 };
+      }
+
+      prev.addEventListener("click", () => step(-1));
+      next.addEventListener("click", () => step(1));
+      section.addEventListener("mouseenter", () => { paused = true; });
+      section.addEventListener("mouseleave", () => { paused = motionQuery.matches; });
+      section.addEventListener("focusin", () => { paused = true; });
+      section.addEventListener("focusout", (event) => {
+        if (section.contains(event.relatedTarget)) return;
+        paused = motionQuery.matches;
+      });
+
+      function tick(now) {
+        const loop = loopWidth();
+        const overflows = loop > windowEl.clientWidth + 1;
+        section.classList.toggle("is-static", !overflows);
+        if (glide) {
+          const progress = Math.min(1, (now - glide.start) / glide.duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          offset = glide.from + (glide.to - glide.from) * eased;
+          if (progress >= 1) {
+            offset = glide.to;
+            place(offset);
+            glide = null;
+            wrapOffset(loop);
+          } else {
+            place(offset);
+          }
+        } else {
+          if (!paused && overflows) offset += speed;
+          wrapOffset(loop);
+          place(offset);
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function eventCard(event) {
+      const linked = /^https?:\/\//i.test(String(event.link || ""));
+      const card = document.createElement(linked ? "a" : "article");
+      card.className = "home-event";
+      if (linked) {
+        card.href = event.link;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+      }
+      const when = document.createElement("p");
+      when.className = "kicker";
+      when.textContent = event.key ? formatDate(event.key) : "Date to be announced";
+      const title = document.createElement("h3");
       title.textContent = event.title;
-
-      nextEvent.append(kicker, title);
+      card.append(when, title);
       if (event.time) {
-        const when = document.createElement("p");
-        when.className = "where";
-        when.textContent = event.time;
-        nextEvent.append(when);
+        const time = document.createElement("p");
+        time.className = "where";
+        time.textContent = event.time;
+        card.append(time);
       }
       if (event.location) {
-        const where = document.createElement("p");
-        where.className = "where";
-        where.textContent = event.location;
-        nextEvent.append(where);
+        const place = document.createElement("p");
+        place.className = "where";
+        place.textContent = event.location;
+        card.append(place);
       }
-      nextEvent.hidden = false;
+      return card;
     }
 
-    fetch("/events.json", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : []))
-      .then((data) => showNext(Array.isArray(data) ? data : []))
-      .catch(() => {
-        empty.hidden = false;
+    const teamPhotos = new Map();
+
+    function rememberTeam(people) {
+      teamPhotos.clear();
+      for (const person of Array.isArray(people) ? people : []) {
+        const name = String(person && person.name || "").trim().toLowerCase();
+        const photo = String(person && person.photo || "").trim();
+        if (!name || !photo) continue;
+        if (String(person.status || "").trim().toLowerCase() === "hidden") continue;
+        teamPhotos.set(name, photo);
+      }
+    }
+
+    function peopleList(value) {
+      if (!value) return [];
+      const items = Array.isArray(value) ? value : [value];
+      return items.flatMap((item) => {
+        if (typeof item === "string") {
+          const name = item.trim();
+          return name ? [{ name }] : [];
+        }
+        if (item && typeof item === "object") {
+          const name = String(item.name || item.label || item.value || "").trim();
+          if (!name) return [];
+          const photo = typeof item.photo === "string" ? item.photo.trim() : "";
+          return [photo ? { name, photo } : { name }];
+        }
+        return [];
+      });
+    }
+
+    function appendAuthors(parent, people) {
+      if (!people.length) return;
+      const byline = document.createElement("p");
+      byline.className = "byline author-line";
+      people.forEach((person, index) => {
+        if (index) byline.append(document.createTextNode(", "));
+        const photo = person.photo || teamPhotos.get(person.name.trim().toLowerCase()) || "";
+        if (photo) {
+          const image = document.createElement("img");
+          image.className = "byline-photo";
+          image.src = assetUrl(photo);
+          image.alt = "";
+          byline.append(image);
+        }
+        byline.append(document.createTextNode(person.name));
+      });
+      parent.append(byline);
+    }
+
+    function projectCard(project) {
+      const card = document.createElement("a");
+      card.className = "home-project";
+      card.href = assetUrl(project.live_link);
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      if (project.thumbnail) {
+        const shot = document.createElement("div");
+        shot.className = "home-project-shot";
+        const image = document.createElement("img");
+        image.src = assetUrl(project.thumbnail);
+        image.alt = "";
+        image.loading = "lazy";
+        shot.append(image);
+        card.append(shot);
+      }
+      const copy = document.createElement("div");
+      copy.className = "home-project-copy";
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+      copy.append(title);
+      appendAuthors(copy, peopleList(project.authors));
+      appendAuthors(copy, peopleList(project.guest_authors));
+      card.append(copy);
+      return card;
+    }
+
+    Promise.all([loadJson("/events.json"), loadJson("/papi.json"), loadJson("/team.json")]).then(([events, projects, team]) => {
+      const today = todayKey();
+      const upcoming = events
+        .filter((event) => event && event.title && isPublished(event))
+        .map((event) => ({ ...event, key: dateKey(event.date) }))
+        .filter((event) => !event.key || event.key >= today)
+        .sort((a, b) => (a.key || "9999").localeCompare(b.key || "9999") || clockMinutes(a.time) - clockMinutes(b.time) || a.title.localeCompare(b.title));
+      startStrip(document.querySelector("#events-strip"), upcoming.map(eventCard));
+
+      rememberTeam(team);
+      const visible = projects.filter((project) => project && project.title && isPublished(project) && canOpen(project.live_link || ""));
+      startStrip(document.querySelector("#papi-strip"), visible.map(projectCard));
     });
   </script>
   <footer class="site-footer">
