@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
   <script src="/assets/search.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/site.css?v=12">
+  <link rel="stylesheet" href="/assets/site.css?v=16">
 </head>
 <body>
   <header class="site-header">
@@ -103,8 +103,8 @@
 
   <main class="page">
     <h1 class="page-title">Penn AI Pedagogy Initiative (PAPI)</h1>
-    <p class="page-lead">The Penn AI Pedagogy Initiative (PAPI) co-designs, tests, and evaluates AI-enhanced teaching and learning practices across undergraduate Penn courses. Read more about PAPI <a href="https://www.gse.upenn.edu/our-expertise/penn-ai-pedagogy-initiative" target="_blank" rel="noopener noreferrer">here</a>.</p>
-    <div class="cards" id="projects"></div>
+    <p class="page-lead">The Penn AI Pedagogy Initiative (PAPI) co-designs, tests, and evaluates AI-enhanced prototypes to improve teaching and learning across Penn undergraduate courses. Read more about PAPI <a href="https://www.gse.upenn.edu/our-expertise/penn-ai-pedagogy-initiative" target="_blank" rel="noopener noreferrer">here</a>.</p>
+    <div class="project-gallery" id="projects"></div>
     <p class="empty" id="projects-empty" hidden>No projects yet. Add one in Pages CMS with a deployed app address or an HTML file.</p>
   </main>
 
@@ -138,17 +138,36 @@
       });
     }
 
+    const teamPhotos = new Map();
+
+    function rememberTeam(people) {
+      teamPhotos.clear();
+      for (const person of Array.isArray(people) ? people : []) {
+        const name = String(person && person.name || "").trim().toLowerCase();
+        const photo = String(person && person.photo || "").trim();
+        if (!name || !photo) continue;
+        if (String(person.status || "").trim().toLowerCase() === "hidden") continue;
+        teamPhotos.set(name, photo);
+      }
+    }
+
+    function photoFor(person) {
+      if (person.photo) return person.photo;
+      return teamPhotos.get(String(person.name || "").trim().toLowerCase()) || "";
+    }
+
     function appendPeople(card, people, label) {
       if (!people.length) return;
       const byline = document.createElement("p");
-      byline.className = "byline";
+      byline.className = "byline author-line";
       if (label) byline.append(document.createTextNode(`${label} `));
       people.forEach((person, index) => {
         if (index) byline.append(document.createTextNode(", "));
-        if (person.photo) {
+        const photo = photoFor(person);
+        if (photo) {
           const image = document.createElement("img");
           image.className = "byline-photo";
-          image.src = assetUrl(person.photo);
+          image.src = assetUrl(photo);
           image.alt = "";
           byline.append(image);
         }
@@ -185,9 +204,13 @@
           const image = document.createElement("img");
           image.src = assetUrl(project.thumbnail);
           image.alt = "";
+          image.loading = "lazy";
           preview.append(image);
           card.append(preview);
         }
+
+        const body = document.createElement("div");
+        body.className = "project-copy";
 
         const title = document.createElement("h2");
         title.textContent = project.title;
@@ -195,26 +218,35 @@
         hint.className = "visually-hidden";
         hint.textContent = "Opens in a new tab";
         title.append(hint);
-        card.append(title);
+        body.append(title);
 
-        appendPeople(card, peopleList(project.authors));
-        appendPeople(card, peopleList(project.guest_authors), "Guest authors:");
+        appendPeople(body, peopleList(project.authors));
+        appendPeople(body, peopleList(project.guest_authors), "Guest authors:");
 
         if (project.description) {
           const summary = document.createElement("p");
           summary.className = "card-text";
           summary.textContent = project.description;
-          card.append(summary);
+          body.append(summary);
         }
+
+        card.append(body);
 
         list.append(card);
       }
     }
 
-    fetch("/papi.json", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : []))
-      .then((data) => render(Array.isArray(data) ? data : []))
-      .catch(() => render([]));
+    function loadJson(url) {
+      return fetch(url, { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : []))
+        .catch(() => []);
+    }
+
+    Promise.all([loadJson("/papi.json"), loadJson("/team.json")])
+      .then(([projects, team]) => {
+        rememberTeam(team);
+        render(Array.isArray(projects) ? projects : []);
+      });
   </script>
   <footer class="site-footer">
     <div class="site-footer-inner">

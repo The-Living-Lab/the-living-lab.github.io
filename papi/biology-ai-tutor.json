@@ -6,5 +6,6 @@
   ],
   "description": "Course: Honors Biology: The Molecular Biology of Life",
   "project-type": "app",
-  "live-link": "https://papi-shayan-ahmads-projects.vercel.app/biology/"
+  "live-link": "https://papi-shayan-ahmads-projects.vercel.app/biology/",
+  "thumbnail": "/media/projects-thumbnails/biology-ai-tutor.jpg"
 }

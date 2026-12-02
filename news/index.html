@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
   <script src="/assets/search.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/site.css?v=12">
+  <link rel="stylesheet" href="/assets/site.css?v=16">
 </head>
 <body>
   <header class="site-header">
@@ -164,17 +164,24 @@
           card.append(date);
         }
 
-        const names = []
+        const people = []
           .concat(article.authors || [])
-          .map((author) => author && author.name)
-          .concat(article.guest_authors || [])
-          .filter(Boolean);
-        if (names.length) {
-          const byline = document.createElement("p");
-          byline.className = "byline";
-          byline.textContent = names.join(", ");
-          card.append(byline);
-        }
+          .flatMap((author) => {
+            if (!author) return [];
+            if (typeof author === "string") {
+              const name = author.trim();
+              return name ? [{ name }] : [];
+            }
+            const name = String(author.name || "").trim();
+            if (!name) return [];
+            const photo = String(author.photo || "").trim();
+            return [photo ? { name, photo } : { name }];
+          })
+          .concat((article.guest_authors || []).flatMap((author) => {
+            const name = String(typeof author === "string" ? author : author && author.name || "").trim();
+            return name ? [{ name }] : [];
+          }));
+        if (people.length) card.append(authorByline(people));
 
         if (article.summary) {
           const summary = document.createElement("p");
@@ -187,10 +194,48 @@
       }
     }
 
-    fetch("/news.json", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : []))
-      .then((data) => render(Array.isArray(data) ? data : []))
-      .catch(() => render([]));
+    const teamPhotos = new Map();
+
+    function rememberTeam(people) {
+      teamPhotos.clear();
+      for (const person of Array.isArray(people) ? people : []) {
+        const name = String(person && person.name || "").trim().toLowerCase();
+        const photo = String(person && person.photo || "").trim();
+        if (!name || !photo) continue;
+        if (String(person.status || "").trim().toLowerCase() === "hidden") continue;
+        teamPhotos.set(name, photo);
+      }
+    }
+
+    function authorByline(people) {
+      const byline = document.createElement("p");
+      byline.className = "byline author-line";
+      people.forEach((person, index) => {
+        if (index) byline.append(document.createTextNode(", "));
+        const photo = person.photo || teamPhotos.get(person.name.trim().toLowerCase()) || "";
+        if (photo) {
+          const image = document.createElement("img");
+          image.className = "byline-photo";
+          image.src = assetUrl(photo);
+          image.alt = "";
+          byline.append(image);
+        }
+        byline.append(document.createTextNode(person.name));
+      });
+      return byline;
+    }
+
+    function loadJson(url) {
+      return fetch(url, { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : []))
+        .catch(() => []);
+    }
+
+    Promise.all([loadJson("/news.json"), loadJson("/team.json")])
+      .then(([articles, team]) => {
+        rememberTeam(team);
+        render(Array.isArray(articles) ? articles : []);
+      });
   </script>
   <footer class="site-footer">
     <div class="site-footer-inner">
