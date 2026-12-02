@@ -1,16 +1,5 @@
 [
   {
-    "title": "Penn GSE Alumni Winter Mixer in Los Angeles 2026",
-    "status": "published",
-    "date": "2026-12-01",
-    "location": "Off Campus",
-    "summary": "Join us at The Cat & Fiddle in West Hollywood for our West Coast Winter Mixer! Connect with fellow Penn GSE alumni, expand your network, and enjoy heavy appetizers and refreshments in a relaxed setting.",
-    "time": "6:00 PM - 8:00 PM EST",
-    "link": "https://www.gse.upenn.edu/events/penn-gse-alumni-winter-mixer-los-angeles-2026",
-    "source": "gse",
-    "source_id": "/events/penn-gse-alumni-winter-mixer-los-angeles-2026"
-  },
-  {
     "title": "Penn GSE Tour",
     "status": "published",
     "date": "2026-12-02",
@@ -220,17 +209,6 @@
     "source_id": "/events/international-educational-development-research-msed-virtual-information-session-12-11-2026"
   },
   {
-    "title": "David Metz: Improv Theater, Storytelling & Self-Development Across the Lifespan",
-    "status": "published",
-    "date": "2026-12-11",
-    "location": "Online",
-    "summary": "David Metz, a Los Angeles-based researcher (UCLA) and high school teacher (LAUSD), will discuss his recent work on how learning principles of theater and narrative have helped multilingual adolescents and U.S. military veterans express themselves and tell their stories.",
-    "time": "11:00 AM - 12:15 PM EST",
-    "link": "https://www.gse.upenn.edu/events/david-metz-improv-theater-storytelling-self-development-across-lifespan",
-    "source": "gse",
-    "source_id": "/events/david-metz-improv-theater-storytelling-self-development-across-lifespan"
-  },
-  {
     "title": "Final Defense Hearing for Xiaohang Luo",
     "status": "published",
     "date": "2026-12-11",
@@ -248,9 +226,9 @@
     "location": "On Campus",
     "summary": "Ignite your curiosity and kick off your weekend with Penn GSE's TGIF (\"Thank Google It's Friday\") series—a premier collaboration between Penn GSE and Google Public Sector.",
     "time": "4:00 PM - 6:00 PM EST",
-    "link": "https://www.gse.upenn.edu/index%2Ephp/events/tgif-thank-google-its-friday-ai-education-social-series-2026-12-11",
+    "link": "https://www.gse.upenn.edu/events/tgif-thank-google-its-friday-ai-education-social-series-2026-12-11",
     "source": "gse",
-    "source_id": "/index%2Ephp/events/tgif-thank-google-its-friday-ai-education-social-series-2026-12-11"
+    "source_id": "/events/tgif-thank-google-its-friday-ai-education-social-series-2026-12-11"
   },
   {
     "title": "Final Defense Hearing for Rehana Odendaal",
@@ -281,9 +259,9 @@
     "location": "Online",
     "summary": "Join us for an information session to explore the Education Entrepreneurship, M.S.Ed. program. Ideal for aspiring education entrepreneurs and intrapreneurs ready to build real-world education solutions.",
     "time": "12:00 PM - 1:00 PM EST",
-    "link": "https://www.gse.upenn.edu/index%2Ephp/events/education-entrepreneurship-msed-virtual-information-session-11",
+    "link": "https://www.gse.upenn.edu/events/education-entrepreneurship-msed-virtual-information-session-11",
     "source": "gse",
-    "source_id": "/index%2Ephp/events/education-entrepreneurship-msed-virtual-information-session-11"
+    "source_id": "/events/education-entrepreneurship-msed-virtual-information-session-11"
   },
   {
     "title": "Executive Doctorate in Higher Education Management, Ed.D. Virtual Information Session",
@@ -435,9 +413,9 @@
     "location": "On Campus",
     "summary": "The Executive Doctorate in Higher Education Management, Ed.D. program is holding its annual conference recognizing catalytic leaders in higher education while diving into the field’s most vexing contemporary challenges.",
     "time": "- January 14 , 2027",
-    "link": "https://www.gse.upenn.edu/index%2Ephp/events/2027-higher-education-leadership-conference",
+    "link": "https://www.gse.upenn.edu/events/2027-higher-education-leadership-conference",
     "source": "gse",
-    "source_id": "/index%2Ephp/events/2027-higher-education-leadership-conference"
+    "source_id": "/events/2027-higher-education-leadership-conference"
   },
   {
     "title": "Education Entrepreneurship, M.S.Ed. Virtual Information Session",
@@ -534,9 +512,9 @@
     "location": "Online",
     "summary": "Explore the Interdisciplinary Studies in Human Development, M.S.Ed. program at Penn GSE during this virtual information session. Learn more about the program, connect with admissions and program representatives, and discover how the curriculum, admissions process, and funding opportunities can support your graduate education goals.",
     "time": "8:00 PM - 9:00 PM EST",
-    "link": "https://www.gse.upenn.edu/index%2ephp/events/interdisciplinary-studies-human-development-msed-virtual-information-session-2",
+    "link": "https://www.gse.upenn.edu/events/interdisciplinary-studies-human-development-msed-virtual-information-session-2",
     "source": "gse",
-    "source_id": "/index%2ephp/events/interdisciplinary-studies-human-development-msed-virtual-information-session-2"
+    "source_id": "/events/interdisciplinary-studies-human-development-msed-virtual-information-session-2"
   },
   {
     "title": "Friday Virtual Chat",
@@ -611,9 +589,9 @@
     "location": "Online",
     "summary": "Explore the Education, Culture, and Society, M.S.Ed. program at Penn GSE during this virtual information session. Learn more about the program, connect with admissions and program representatives, and discover how the curriculum, admissions process, and funding opportunities can support your graduate education goals.",
     "time": "7:00 PM - 8:00 PM EST",
-    "link": "https://www.gse.upenn.edu/index%2Ephp/events/education-culture-and-society-msed-virtual-information-session-3",
+    "link": "https://www.gse.upenn.edu/events/education-culture-and-society-msed-virtual-information-session-3",
     "source": "gse",
-    "source_id": "/index%2Ephp/events/education-culture-and-society-msed-virtual-information-session-3"
+    "source_id": "/events/education-culture-and-society-msed-virtual-information-session-3"
   },
   {
     "title": "School Leadership Program Virtual Information Session",
@@ -721,9 +699,9 @@
     "location": "Online",
     "summary": "Thinking about applying to one of our programs at Penn GSE? Join us for a Friday Virtual Chat, an informal Q&A with an Admissions staff member to get your questions answered about our programs, application process, financial aid, and student life.",
     "time": "9:00 AM - 10:00 AM EST",
-    "link": "https://www.gse.upenn.edu/index%2ephp/events/friday-virtual-chat-42",
+    "link": "https://www.gse.upenn.edu/events/friday-virtual-chat-42",
     "source": "gse",
-    "source_id": "/index%2ephp/events/friday-virtual-chat-42"
+    "source_id": "/events/friday-virtual-chat-42"
   },
   {
     "title": "Penn GSE Tour",
@@ -732,9 +710,9 @@
     "location": "On Campus",
     "summary": "Come see where education leaders learn and grow. Register to join a student-led tour to learn more about our school, campus resources, and the student experience.",
     "time": "11:00 AM - 12:00 PM EST",
-    "link": "https://www.gse.upenn.edu/index%2ephp/events/penn-gse-tour-102",
+    "link": "https://www.gse.upenn.edu/events/penn-gse-tour-102",
     "source": "gse",
-    "source_id": "/index%2ephp/events/penn-gse-tour-102"
+    "source_id": "/events/penn-gse-tour-102"
   },
   {
     "title": "Penn GSE Tour",
@@ -787,9 +765,9 @@
     "location": "On Campus",
     "summary": "Come see where education leaders learn and grow. Register to join a student-led tour to learn more about our school, campus resources, and the student experience.",
     "time": "11:00 AM - 12:00 PM EST",
-    "link": "https://www.gse.upenn.edu/index%2ephp/events/penn-gse-tour-105",
+    "link": "https://www.gse.upenn.edu/events/penn-gse-tour-105",
     "source": "gse",
-    "source_id": "/index%2ephp/events/penn-gse-tour-105"
+    "source_id": "/events/penn-gse-tour-105"
   },
   {
     "title": "Friday Virtual Chat",
@@ -831,9 +809,9 @@
     "location": "Online",
     "summary": "Explore the Education, Culture, and Society, M.S.Ed. program at Penn GSE during this virtual information session. Learn more about the program, connect with admissions and program representatives, and discover how the curriculum, admissions process, and funding opportunities can support your graduate education goals.",
     "time": "9:00 AM - 10:00 AM EST",
-    "link": "https://www.gse.upenn.edu/index%2ephp/events/education-culture-and-society-msed-virtual-information-session-4",
+    "link": "https://www.gse.upenn.edu/events/education-culture-and-society-msed-virtual-information-session-4",
     "source": "gse",
-    "source_id": "/index%2ephp/events/education-culture-and-society-msed-virtual-information-session-4"
+    "source_id": "/events/education-culture-and-society-msed-virtual-information-session-4"
   },
   {
     "title": "Friday Virtual Chat",
@@ -1098,17 +1076,6 @@
     "link": "https://www.gse.upenn.edu/events/penn-gse-tour-120",
     "source": "gse",
     "source_id": "/events/penn-gse-tour-120"
-  },
-  {
-    "title": "Penn GSE Tour",
-    "status": "published",
-    "date": "2027-03-29",
-    "location": "On Campus",
-    "summary": "Come see where education leaders learn and grow. Register to join a student-led tour to learn more about our school, campus resources, and the student experience.",
-    "time": "11:00 AM - 12:00 PM EDT",
-    "link": "https://www.gse.upenn.edu/events/penn-gse-tour-121",
-    "source": "gse",
-    "source_id": "/events/penn-gse-tour-121"
   },
   {
     "title": "Penn GSE Tour",
