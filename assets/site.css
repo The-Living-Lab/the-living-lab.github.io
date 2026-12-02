@@ -478,6 +478,8 @@ a.event-card:hover { border-color: var(--hover); }
   gap: 1.35rem 0.7rem;
 }
 
+.team-group .people + .people { margin-top: 1.35rem; }
+
 .events { grid-template-columns: 1fr; }
 
 .pillar,

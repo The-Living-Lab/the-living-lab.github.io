@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
   <script src="/assets/search.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <link rel="stylesheet" href="/assets/site.css?v=8">
 </head>
 <body>
   <header class="site-header">
@@ -193,6 +193,44 @@
       return card;
     }
 
+    function lastName(person) {
+      const parts = String(person.name || "").trim().split(/\s+/);
+      return parts[parts.length - 1] || "";
+    }
+
+    function byLastName(a, b) {
+      return lastName(a).localeCompare(lastName(b), undefined, { sensitivity: "base" })
+        || String(a.name).localeCompare(String(b.name), undefined, { sensitivity: "base" });
+    }
+
+    function detail(person) {
+      return String(person.focused_role || person.focus || "");
+    }
+
+    function leadershipRows(people) {
+      const directorOrder = ["Seiji Isotani", "Bodong Chen"];
+      const directors = people
+        .filter((person) => /co-director/i.test(detail(person)))
+        .sort((a, b) => {
+          const ai = directorOrder.indexOf(a.name);
+          const bi = directorOrder.indexOf(b.name);
+          return (ai === -1 ? directorOrder.length : ai) - (bi === -1 ? directorOrder.length : bi) || byLastName(a, b);
+        });
+      const manager = people.filter((person) => person.name === "Nam Nguyen" && !directors.includes(person));
+      const lead = directors.concat(manager);
+      const rest = people.filter((person) => !lead.includes(person));
+      const candidates = rest.filter((person) => /ph\.?\s*d/i.test(detail(person))).sort(byLastName);
+      const others = rest.filter((person) => !candidates.includes(person)).sort(byLastName);
+      return [lead, candidates, others].filter((row) => row.length);
+    }
+
+    function addPeople(section, people) {
+      const grid = document.createElement("div");
+      grid.className = "people";
+      for (const person of people) grid.append(personCard(person));
+      section.append(grid);
+    }
+
     function render(members) {
       list.replaceChildren();
       const people = members.filter((person) => person && person.name && isPublished(person));
@@ -211,11 +249,10 @@
         const heading = document.createElement("h2");
         heading.className = "role-title";
         heading.textContent = role;
-        const grid = document.createElement("div");
-        grid.className = "people";
-        const group = groups.get(role).sort((a, b) => a.name.localeCompare(b.name));
-        for (const person of group) grid.append(personCard(person));
-        section.append(heading, grid);
+        section.append(heading);
+        const group = groups.get(role);
+        const rows = role === "Leadership Team" ? leadershipRows(group) : [group.slice().sort(byLastName)];
+        for (const row of rows) addPeople(section, row);
         list.append(section);
       }
     }
