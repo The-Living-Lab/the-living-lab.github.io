@@ -1,14 +1,55 @@
 "use strict";
 
+function closeNav(menu) {
+  menu.classList.remove("is-pinned");
+  menu.open = false;
+}
+
+function pinnedMenus() {
+  return document.querySelectorAll(".nav-menu.is-pinned");
+}
+
+for (const menu of document.querySelectorAll(".nav-menu")) {
+  const summary = menu.querySelector("summary");
+  if (!summary) continue;
+
+  summary.addEventListener("click", (event) => {
+    event.preventDefault();
+    const pin = !menu.classList.contains("is-pinned");
+    for (const other of pinnedMenus()) {
+      if (other !== menu) closeNav(other);
+    }
+    menu.classList.toggle("is-pinned", pin);
+    menu.open = pin || menu.matches(":hover");
+  });
+
+  menu.addEventListener("mouseenter", () => {
+    menu.open = true;
+  });
+
+  menu.addEventListener("mouseleave", () => {
+    if (!menu.classList.contains("is-pinned")) menu.open = false;
+  });
+
+  menu.addEventListener("focusin", () => {
+    menu.open = true;
+  });
+
+  menu.addEventListener("focusout", (event) => {
+    if (menu.contains(event.relatedTarget)) return;
+    if (!menu.classList.contains("is-pinned")) menu.open = false;
+  });
+}
+
 document.addEventListener("click", (event) => {
-  for (const menu of document.querySelectorAll(".nav-menu[open]")) {
-    if (!menu.contains(event.target)) menu.open = false;
+  for (const menu of pinnedMenus()) {
+    if (!menu.contains(event.target)) closeNav(menu);
   }
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
-  for (const menu of document.querySelectorAll(".nav-menu[open]")) menu.open = false;
+  for (const menu of pinnedMenus()) closeNav(menu);
 });
 
 const form = document.querySelector(".site-search");

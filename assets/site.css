@@ -288,7 +288,6 @@ h1, h2, h3, h4, h5, h6 { font-weight: 500; }
 .nav-menu > summary {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
   padding: 0.38rem 0.78rem;
   border-radius: 999px;
   color: var(--nav);
@@ -298,23 +297,18 @@ h1, h2, h3, h4, h5, h6 { font-weight: 500; }
   list-style: none;
   cursor: pointer;
   white-space: nowrap;
+  transition: transform 0.16s ease;
 }
 
 .nav-menu > summary::-webkit-details-marker { display: none; }
 
 .nav-menu > summary::marker { content: ""; }
 
-.nav-menu > summary::after {
-  content: "";
-  width: 0.38rem;
-  height: 0.38rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-0.12rem) rotate(45deg);
-}
-
-.nav-menu[open] > summary::after {
-  transform: translateY(0.08rem) rotate(225deg);
+.nav-menu:hover > summary,
+.nav-menu > summary:focus-visible {
+  position: relative;
+  z-index: 2;
+  transform: scale(1.07);
 }
 
 .nav-menu > summary:hover,
@@ -364,6 +358,15 @@ h1, h2, h3, h4, h5, h6 { font-weight: 500; }
 .nav-menu-panel .nav-later {
   display: block;
   white-space: nowrap;
+  transition: transform 0.16s ease;
+}
+
+.nav-menu-panel a:hover,
+.nav-menu-panel a:focus-visible,
+.nav-menu-panel .nav-later:hover {
+  position: relative;
+  z-index: 1;
+  transform: scale(1.07);
 }
 
 .page { padding: 0.35rem 0 4.5rem; }
@@ -617,7 +620,12 @@ h1, h2, h3, h4, h5, h6 { font-weight: 500; }
   .search-toggle:hover,
   .search-toggle:focus-visible,
   .button:hover,
-  .button:focus-visible {
+  .button:focus-visible,
+  .nav-menu:hover > summary,
+  .nav-menu > summary:focus-visible,
+  .nav-menu-panel a:hover,
+  .nav-menu-panel a:focus-visible,
+  .nav-menu-panel .nav-later:hover {
     transform: none;
   }
 }
