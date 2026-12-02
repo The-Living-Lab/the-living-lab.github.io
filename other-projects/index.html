@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
   <script src="/assets/search.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/site.css?v=9">
+  <link rel="stylesheet" href="/assets/site.css?v=12">
 </head>
 <body>
   <header class="site-header">
@@ -122,15 +122,6 @@
       return filePath.split("/").map((part, index) => (index === 0 ? part : encodeURIComponent(part))).join("/") + suffix;
     }
 
-    function externalIcon() {
-      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.setAttribute("class", "new-tab");
-      icon.setAttribute("viewBox", "0 0 24 24");
-      icon.setAttribute("aria-hidden", "true");
-      icon.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 14 21 3"/>';
-      return icon;
-    }
-
     function peopleList(value) {
       if (!value) return [];
       const items = Array.isArray(value) ? value : [value];
@@ -203,7 +194,6 @@
 
         const title = document.createElement("h2");
         title.textContent = project.title;
-        title.append(externalIcon());
         const hint = document.createElement("span");
         hint.className = "visually-hidden";
         hint.textContent = "Opens in a new tab";

@@ -527,7 +527,17 @@ a.event-card:hover { border-color: var(--hover); }
   font-size: clamp(1.85rem, 3vw, 2.25rem);
 }
 
-.page-lead { margin: 0; }
+.page-lead {
+  max-width: 46rem;
+  margin: 0;
+}
+
+.page-lead a {
+  color: var(--coral);
+  text-underline-offset: 0.16em;
+}
+
+.page-lead + .cards { margin-top: 1.35rem; }
 
 .count {
   margin: 0.3rem 0 1.15rem;
@@ -791,17 +801,41 @@ a.person:focus-visible h3 {
   margin: 0;
 }
 
-.card h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+a[target="_blank"] {
+  text-decoration: none;
 }
 
-.new-tab {
-  width: 0.85em;
-  height: 0.85em;
-  flex: none;
-  color: var(--muted);
+a[target="_blank"]:hover,
+a[target="_blank"]:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+a.card[target="_blank"]:hover,
+a.card[target="_blank"]:focus-visible,
+a.person[target="_blank"]:hover,
+a.person[target="_blank"]:focus-visible,
+a.author-chip[target="_blank"]:hover,
+a.author-chip[target="_blank"]:focus-visible,
+a.button[target="_blank"]:hover,
+a.button[target="_blank"]:focus-visible,
+.header-tools a[target="_blank"]:hover,
+.header-tools a[target="_blank"]:focus-visible,
+.site-footer-logo[target="_blank"]:hover,
+.site-footer-logo[target="_blank"]:focus-visible,
+.search-panel a[target="_blank"]:hover,
+.search-panel a[target="_blank"]:focus-visible {
+  text-decoration: none;
+}
+
+a.card[target="_blank"]:hover h2,
+a.card[target="_blank"]:focus-visible h2,
+a.author-chip[target="_blank"]:hover span,
+a.author-chip[target="_blank"]:focus-visible span,
+.search-panel a[target="_blank"]:hover > span,
+.search-panel a[target="_blank"]:focus-visible > span {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 
 .empty { margin: 0.4rem 0 0; }

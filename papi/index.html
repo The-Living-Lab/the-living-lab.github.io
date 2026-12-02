@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
   <script src="/assets/search.js?v=5" defer></script>
-  <link rel="stylesheet" href="/assets/site.css?v=9">
+  <link rel="stylesheet" href="/assets/site.css?v=12">
 </head>
 <body>
   <header class="site-header">
@@ -103,15 +103,13 @@
 
   <main class="page">
     <h1 class="page-title">Penn AI Pedagogy Initiative (PAPI)</h1>
-    <p class="page-lead">Projects from the Penn AI Pedagogy Initiative.</p>
-    <p class="count" id="project-count" aria-live="polite"></p>
+    <p class="page-lead">The Penn AI Pedagogy Initiative (PAPI) co-designs, tests, and evaluates AI-enhanced teaching and learning practices across undergraduate Penn courses. Read more about PAPI <a href="https://www.gse.upenn.edu/our-expertise/penn-ai-pedagogy-initiative" target="_blank" rel="noopener noreferrer">here</a>.</p>
     <div class="cards" id="projects"></div>
     <p class="empty" id="projects-empty" hidden>No projects yet. Add one in Pages CMS with a deployed app address or an HTML file.</p>
   </main>
 
   <script>
     const list = document.querySelector("#projects");
-    const count = document.querySelector("#project-count");
     const empty = document.querySelector("#projects-empty");
 
     function assetUrl(value) {
@@ -120,15 +118,6 @@
       const filePath = splitAt === -1 ? value : value.slice(0, splitAt);
       const suffix = splitAt === -1 ? "" : value.slice(splitAt);
       return filePath.split("/").map((part, index) => (index === 0 ? part : encodeURIComponent(part))).join("/") + suffix;
-    }
-
-    function externalIcon() {
-      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.setAttribute("class", "new-tab");
-      icon.setAttribute("viewBox", "0 0 24 24");
-      icon.setAttribute("aria-hidden", "true");
-      icon.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 14 21 3"/>';
-      return icon;
     }
 
     function peopleList(value) {
@@ -181,7 +170,6 @@
     function render(projects) {
       list.replaceChildren();
       const visible = projects.filter((project) => project && project.title && isPublished(project) && canOpen(project.live_link || ""));
-      count.textContent = visible.length === 1 ? "1 project" : `${visible.length} projects`;
       empty.hidden = visible.length > 0;
 
       for (const project of visible) {
@@ -203,7 +191,6 @@
 
         const title = document.createElement("h2");
         title.textContent = project.title;
-        title.append(externalIcon());
         const hint = document.createElement("span");
         hint.className = "visually-hidden";
         hint.textContent = "Opens in a new tab";
