@@ -296,6 +296,7 @@ content:
     path: events.json
     format: json
     list: true
+    description: Keep every event in this list. The live site shows dates of today or later on Upcoming events, and automatically shows earlier dates on Past events, recaps.
     fields:
       - name: title
         label: Title

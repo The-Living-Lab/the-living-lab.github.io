@@ -1,3 +1,5 @@
+"use strict";
+
 document.addEventListener("click", (event) => {
   for (const menu of document.querySelectorAll(".nav-menu[open]")) {
     if (!menu.contains(event.target)) menu.open = false;
@@ -18,8 +20,8 @@ const panel = document.querySelector("#search-results");
 if (form && toggle && pop && input && panel) {
   const pages = [
     { title: "News", kind: "Page", href: "/news/", text: "news updates articles" },
-    { title: "Upcoming events", kind: "Page", href: "/events/#upcoming", text: "upcoming events" },
-    { title: "Past events, recaps", kind: "Page", href: "/events/#past", text: "past events recaps" },
+    { title: "Upcoming events", kind: "Page", href: "/events/", text: "upcoming events" },
+    { title: "Past events, recaps", kind: "Page", href: "/past-events/", text: "past events recaps" },
     { title: "PAPI", kind: "Page", href: "/papi/", text: "penn ai pedagogy initiative projects" },
     { title: "Other projects", kind: "Page", href: "/other-projects/", text: "projects" },
     { title: "Teacher-Inventor Fellowship", kind: "Page", href: "/teacher-inventor-fellowship/", text: "fellowship partner learn" },
@@ -80,13 +82,13 @@ if (form && toggle && pop && input && panel) {
         published(events).filter((event) => event.title).map((event) => ({
           title: event.title,
           kind: "Upcoming event",
-          href: external(event.link) ? event.link : "/events/#upcoming",
+          href: external(event.link) ? event.link : "/events/",
           text: `${event.title} ${event.summary || ""} ${event.location || ""}`
         })),
         published(past).filter((event) => event.title).map((event) => ({
           title: event.title,
           kind: "Past event",
-          href: external(event.link) ? event.link : "/events/#past",
+          href: external(event.link) ? event.link : "/past-events/",
           text: `${event.title} ${event.summary || ""} ${event.location || ""}`
         })),
         published(team).filter((person) => person.name).map((person) => ({

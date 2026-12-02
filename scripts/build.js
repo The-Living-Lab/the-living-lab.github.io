@@ -51,6 +51,8 @@ copyDir(path.join(root, "media"), path.join(dist, "media"));
 copyDir(path.join(root, "papi"), path.join(dist, "papi"), (rel) => rel.endsWith(".json"));
 copyDir(path.join(root, "other-projects"), path.join(dist, "other-projects"), (rel) => rel.endsWith(".json"));
 copyDir(path.join(root, "events"), path.join(dist, "events"));
+fs.mkdirSync(path.join(dist, "past-events"), { recursive: true });
+fs.copyFileSync(path.join(root, "past-events", "index.html"), path.join(dist, "past-events", "index.html"));
 fs.mkdirSync(path.join(dist, "teacher-inventor-fellowship"), { recursive: true });
 fs.copyFileSync(path.join(root, "teacher-inventor-fellowship", "index.html"), path.join(dist, "teacher-inventor-fellowship", "index.html"));
 fs.mkdirSync(path.join(dist, "news"), { recursive: true });

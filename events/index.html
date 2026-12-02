@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Events · Living Lab</title>
+  <title>Upcoming events · Living Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
   <script src="/assets/theme.js"></script>
-  <script src="/assets/search.js" defer></script>
+  <script src="/assets/search.js?v=4" defer></script>
   <link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
 <body>
@@ -22,8 +22,8 @@
         <details class="nav-menu is-current">
           <summary>News &amp; Events</summary>
           <div class="nav-menu-panel">
-            <a href="/events/#upcoming" aria-current="page">Upcoming events</a>
-            <a href="/events/#past">Past events, recaps</a>
+            <a href="/events/" aria-current="page">Upcoming events</a>
+            <a href="/past-events/">Past events, recaps</a>
             <a href="/news/">News</a>
           </div>
         </details>
@@ -102,14 +102,15 @@
   </header>
 
   <main class="page">
-    <h1 class="page-title">Events</h1>
-    <p class="page-lead">Talks, workshops, and lab gatherings. Items marked Sample are placeholders.</p>
+    <h1 class="page-title">Upcoming events</h1>
+    <p class="page-lead">Talks, workshops, and lab gatherings.</p>
     <p class="count" id="event-count" aria-live="polite"></p>
     <div id="event-lists"></div>
-    <p class="empty" id="events-empty" hidden>No events yet.</p>
+    <p class="empty" id="events-empty" hidden>No upcoming events.</p>
   </main>
 
   <script>
+  (function () {
     const lists = document.querySelector("#event-lists");
     const count = document.querySelector("#event-count");
     const empty = document.querySelector("#events-empty");
@@ -181,19 +182,15 @@
       return card;
     }
 
-    function addGroup(label, events) {
-      if (!events.length) return;
-      if (label) {
-        const heading = document.createElement("h2");
-        heading.className = "group-title";
-        heading.id = label === "Upcoming" ? "upcoming" : "past";
-        heading.textContent = label;
-        lists.append(heading);
-      }
-      const group = document.createElement("div");
-      group.className = "events";
-      for (const event of events) group.append(cardFor(event));
-      lists.append(group);
+    function todayKey() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const find = (type) => parts.find((part) => part.type === type).value;
+      return `${find("year")}-${find("month")}-${find("day")}`;
     }
 
     function published(records) {
@@ -210,15 +207,18 @@
       return hour * 60 + Number(match[2]);
     }
 
-    function render(upcomingRecords, pastRecords) {
+    function render(records) {
       lists.replaceChildren();
-      const upcoming = published(upcomingRecords).sort((a, b) => (a.key || "9999").localeCompare(b.key || "9999") || clockMinutes(a.time) - clockMinutes(b.time) || a.title.localeCompare(b.title));
-      const past = published(pastRecords).sort((a, b) => (b.key || "").localeCompare(a.key || "") || a.title.localeCompare(b.title));
-      const shown = upcoming.length + past.length;
-      count.textContent = shown === 1 ? "1 event" : `${shown} events`;
-      empty.hidden = shown > 0;
-      addGroup(upcoming.length ? "Upcoming" : "", upcoming);
-      addGroup(past.length ? "Past" : "", past);
+      const today = todayKey();
+      const upcoming = published(records)
+        .filter((event) => !event.key || event.key >= today)
+        .sort((a, b) => (a.key || "9999").localeCompare(b.key || "9999") || clockMinutes(a.time) - clockMinutes(b.time) || a.title.localeCompare(b.title));
+      count.textContent = upcoming.length === 1 ? "1 event" : `${upcoming.length} events`;
+      empty.hidden = upcoming.length > 0;
+      const group = document.createElement("div");
+      group.className = "events";
+      for (const event of upcoming) group.append(cardFor(event));
+      if (upcoming.length) lists.append(group);
     }
 
     function loadList(url) {
@@ -228,8 +228,8 @@
         .catch(() => []);
     }
 
-    Promise.all([loadList("/events.json"), loadList("/past-events.json")])
-      .then(([upcoming, past]) => render(upcoming, past));
+    loadList("/events.json").then((events) => render(events));
+  })();
   </script>
   <footer class="site-footer">
     <div class="site-footer-inner">
