@@ -555,7 +555,7 @@ a.event-card:hover { border-color: var(--hover); }
 
 .project-gallery .thumb {
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   margin: 0;
   overflow: hidden;
   border: 0;
