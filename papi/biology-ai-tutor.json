@@ -1,0 +1,10 @@
+{
+  "title": "Biology AI Tutor",
+  "status": "published",
+  "authors": [
+    "Shayan Ahmad"
+  ],
+  "description": "Course: Honors Biology: The Molecular Biology of Life",
+  "project-type": "app",
+  "live-link": "https://papi-shayan-ahmads-projects.vercel.app/biology/"
+}
