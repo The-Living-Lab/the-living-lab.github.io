@@ -1,16 +1,5 @@
 [
   {
-    "title": "Penn GSE Tour",
-    "status": "published",
-    "date": "2026-12-02",
-    "location": "On Campus",
-    "summary": "Come see where education leaders learn and grow. Register to join a student-led tour to learn more about our school, campus resources, and the student experience.",
-    "time": "11:00 AM - 12:00 PM EST",
-    "link": "https://www.gse.upenn.edu/events/penn-gse-tour-93",
-    "source": "gse",
-    "source_id": "/events/penn-gse-tour-93"
-  },
-  {
     "title": "The Developing Brain in Context: Understanding and Supporting Students Using Brain-Based Learning",
     "status": "published",
     "date": "2026-12-02",
@@ -207,6 +196,17 @@
     "link": "https://www.gse.upenn.edu/events/international-educational-development-research-msed-virtual-information-session-12-11-2026",
     "source": "gse",
     "source_id": "/events/international-educational-development-research-msed-virtual-information-session-12-11-2026"
+  },
+  {
+    "title": "David Metz: Improv Theater, Storytelling & Self-Development Across the Lifespan",
+    "status": "published",
+    "date": "2026-12-11",
+    "location": "Online",
+    "summary": "David Metz, a Los Angeles-based researcher (UCLA) and high school teacher (LAUSD), will discuss his recent work on how learning principles of theater and narrative have helped multilingual adolescents and U.S. military veterans express themselves and tell their stories.",
+    "time": "11:00 AM - 12:15 PM EST",
+    "link": "https://www.gse.upenn.edu/events/david-metz-improv-theater-storytelling-self-development-across-lifespan",
+    "source": "gse",
+    "source_id": "/events/david-metz-improv-theater-storytelling-self-development-across-lifespan"
   },
   {
     "title": "Final Defense Hearing for Xiaohang Luo",
